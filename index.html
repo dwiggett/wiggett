@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome &mdash; e454e879735e</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: #0f172a; color: #e2e8f0; min-height: 100vh;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 60px; }
+header { text-align: center; margin-bottom: 36px; }
+header h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.5px; }
+header h1 .accent { color: #38bdf8; }
+header p { color: #94a3b8; margin-top: 8px; font-size: 0.95rem; }
+.badge {
+  display: inline-block; margin-top: 14px; padding: 5px 14px;
+  background: #164e63; color: #67e8f9; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.4px;
+}
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+  padding: 22px 24px;
+}
+.card h2 {
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.2px;
+  color: #7dd3fc; margin-bottom: 14px;
+}
+.row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 7px 0; border-bottom: 1px solid #283548; gap: 16px;
+}
+.row:last-child { border-bottom: none; }
+.k { color: #94a3b8; font-size: 0.86rem; white-space: nowrap; }
+.v { color: #f1f5f9; font-size: 0.92rem; font-family: 'Consolas', 'SF Mono', monospace; text-align: right; word-break: break-word; }
+.bar-wrap { background: #0f172a; border-radius: 999px; height: 14px; overflow: hidden; margin: 6px 0 14px; }
+.bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0ea5e9, #22d3ee); }
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 1px; color: #7dd3fc; padding-bottom: 10px;
+}
+td { padding: 7px 0; border-top: 1px solid #283548; font-size: 0.88rem; color: #e2e8f0; }
+td.num, th.num { text-align: right; font-family: 'Consolas', monospace; }
+td.cmd { font-family: 'Consolas', monospace; color: #94a3b8; word-break: break-all; }
+footer { text-align: center; margin-top: 40px; color: #64748b; font-size: 0.82rem; }
+footer a { color: #38bdf8; text-decoration: none; }
+.wide { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Welcome to <span class="accent">e454e879735e</span></h1>
+  <p>Server status &amp; system overview</p>
+  <div class="badge">ONLINE &bull; CentOS Stream 9 &bull; kernel 5.14.0-769.el9.x86_64</div>
+</header>
+<div class="grid">
+<div class="card"><h2>System</h2><div class="row"><span class="k">Hostname</span><span class="v">e454e879735e</span></div><div class="row"><span class="k">OS</span><span class="v">CentOS Stream 9</span></div><div class="row"><span class="k">Kernel</span><span class="v">5.14.0-769.el9.x86_64</span></div><div class="row"><span class="k">Architecture</span><span class="v">x86_64</span></div><div class="row"><span class="k">Uptime</span><span class="v">34 minutes</span></div><div class="row"><span class="k">Last boot</span><span class="v">2026-12-01 21:35</span></div></div>
+<div class="card"><h2>Processor</h2><div class="row"><span class="k">Model</span><span class="v">Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz</span></div><div class="row"><span class="k">Cores</span><span class="v">6</span></div><div class="row"><span class="k">Max clock</span><span class="v">4000.0000 MHz</span></div><div class="row"><span class="k">Load average</span><span class="v">0.07 0.25 0.80</span></div></div>
+<div class="card"><h2>Memory</h2>
+<div class="bar-wrap"><div class="bar" style="width:27%"></div></div>
+<div class="row"><span class="k">Usage</span><span class="v">27%</span></div>
+<div class="row"><span class="k">Detail</span><span class="v">4197 MB used / 15541 MB total</span></div></div>
+<div class="card"><h2>Swap</h2><div class="row"><span class="k">Used</span><span class="v">0 MB</span></div><div class="row"><span class="k">Total</span><span class="v">7967 MB</span></div></div>
+<div class="card"><h2>Disk &mdash; /</h2>
+<div class="bar-wrap"><div class="bar" style="width:77%"></div></div>
+<div class="row"><span class="k">Usage</span><span class="v">77%</span></div>
+<div class="row"><span class="k">Detail</span><span class="v">52G used / 68G total (17G free)</span></div></div>
+<div class="card"><h2>Disk &mdash; / (cont.)</h2><div class="row"><span class="k">Inode usage</span><span class="v">4%</span></div></div>
+<div class="card"><h2>Network</h2><div class="row"><span class="k">Default interface</span><span class="v">enp1s0</span></div><div class="row"><span class="k">IP addresses</span><span class="v">192.168.1.2 192.168.4.24 172.18.0.1 172.17.0.1 fd1f:9ba5:7e00:1:e654:e8ff:fe79:735e</span></div><div class="row"><span class="k">Received</span><span class="v">0.1 GB</span></div><div class="row"><span class="k">Sent</span><span class="v">0.0 GB</span></div></div>
+<div class="card"><h2>Stats</h2><div class="row"><span class="k">Processes</span><span class="v">312</span></div><div class="row"><span class="k">Logged-in users</span><span class="v">2</span></div><div class="row"><span class="k">Page generated</span><span class="v">2026-12-01 21:10:15</span></div></div>
+<div class="card"><h2>Software</h2><div class="row"><span class="k">Apache</span><span class="v">Apache/2.4.62 (CentOS Stream)</span></div><div class="row"><span class="k">PHP</span><span class="v">PHP 8.0.30 (cli) (built: Nov 19 2026 15:12:35) ( NTS gcc x86_64 )</span></div><div class="row"><span class="k">PostgreSQL</span><span class="v">psql (PostgreSQL) 13.23</span></div><div class="row"><span class="k">Node.js</span><span class="v">v20.20.0</span></div><div class="row"><span class="k">npm</span><span class="v">11.12.1</span></div><div class="row"><span class="k">Python</span><span class="v">Python 3.9.25</span></div><div class="row"><span class="k">Docker</span><span class="v">Docker version 29.10.1, build c48360f</span></div><div class="row"><span class="k">PM2</span><span class="v">6.0.14</span></div></div>
+<div class="card wide">
+  <h2>Top processes by memory</h2>
+  <table>
+    <tr><th>User</th><th class="num">PID</th><th class="num">CPU %</th><th class="num">MEM %</th><th>Command</th></tr>
+    <tr><td>root</td><td class="num">3886</td><td class="num">0.5</td><td class="num">3.5</td><td class="cmd">node</td></tr><tr><td>root</td><td class="num">3893</td><td class="num">4.7</td><td class="num">3.0</td><td class="cmd">node</td></tr><tr><td>root</td><td class="num">81171</td><td class="num">1.6</td><td class="num">1.5</td><td class="cmd">/usr/local/lib/hermes-agent/venv/bin/python3</td></tr><tr><td>dwiggett</td><td class="num">2484</td><td class="num">1.2</td><td class="num">1.3</td><td class="cmd">temporal-server</td></tr><tr><td>postgres</td><td class="num">1644</td><td class="num">0.2</td><td class="num">0.8</td><td class="cmd">/usr/bin/postgres</td></tr>
+  </table>
+</div>
+</div>
+<footer>
+  Generated 2026-12-01 21:10:15 &bull; static snapshot &bull; regenerate to refresh
+</footer>
+</div>
+</body>
+</html>
