@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video JSON Prompt Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px 60px}
+header{text-align:center;margin-bottom:32px}
+header h1{font-size:2rem;font-weight:600;letter-spacing:-.5px}
+header h1 .accent{color:#38bdf8}
+header p{color:#94a3b8;margin-top:8px;font-size:.95rem;max-width:720px;margin-inline:auto}
+.badge{display:inline-block;margin-top:14px;padding:5px 14px;background:#164e63;color:#67e8f9;border-radius:999px;font-size:.8rem;font-weight:600}
+.form-section{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:22px 24px;margin-bottom:18px}
+.form-section h4{font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;color:#7dd3fc;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+label{display:block;color:#94a3b8;font-size:.86rem;margin-bottom:6px}
+select,textarea{width:100%;background:#0f172a;color:#f1f5f9;border:1px solid #334155;border-radius:8px;padding:10px 12px;font:inherit;font-size:.92rem}
+textarea{min-height:110px;resize:vertical}
+select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.2)}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+.btn-primary{background:#0284c7;color:#fff}.btn-primary:hover{background:#0ea5e9}
+.btn-light{background:#e2e8f0;color:#0f172a;font-size:.85rem;padding:8px;margin-bottom:8px}.btn-light:hover{background:#fff}
+#out{margin-top:24px}.d-none{display:none}
+#jsonOutput{background:#2b2b2b;color:#f1f1f1;padding:20px;border-radius:4px;white-space:pre-wrap;word-wrap:break-word;font-family:'Courier New',Courier,monospace;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Video <span class="accent">JSON Prompt Studio</span></h1>
+    <p>To improve video generation with Google Veo3, select the options to create a structured JSON object. Then copy the generated JSON into the Veo3 prompt field.</p>
+    <span class="badge">Generator</span>
+  </header>
+  <div class="form-section"><h4>Video Description</h4>
+    <label for="mainDescription">Scene Description</label>
+    <textarea id="mainDescription" placeholder="E.g., A man in a blue coat walks down a busy street in Tokyo at night." autofocus></textarea>
+  </div>
+    <div class="form-section"><h4>Camera and Style</h4><div class="grid">
+      <div><label for="cameraType">Camera Type:</label><select id="cameraType"></select></div>
+      <div><label for="filmStyle">Film Style:</label><select id="filmStyle"></select></div>
+      <div><label for="lenses">Lens:</label><select id="lenses"></select></div>
+      <div><label for="aberration">Optical Aberration:</label><select id="aberration"></select></div>
+    </div></div>
+    <div class="form-section"><h4>Filters and Effects</h4><div class="grid">
+      <div><label for="filter">Base Filter:</label><select id="filter"></select></div>
+      <div><label for="specialFilters">Special Filter:</label><select id="specialFilters"></select></div>
+      <div><label for="motion">Motion Type:</label><select id="motion"></select></div>
+    </div></div>
+    <div class="form-section"><h4>Camera Settings</h4><div class="grid">
+      <div><label for="cameraMovement">Camera Movement:</label><select id="cameraMovement"></select></div>
+      <div><label for="depthOfField">Depth of Field:</label><select id="depthOfField"></select></div>
+      <div><label for="framerate">Framerate:</label><select id="framerate"></select></div>
+      <div><label for="shutterSpeed">Shutter Speed:</label><select id="shutterSpeed"></select></div>
+    </div></div>
+  <button id="generateButton" class="btn btn-primary">Generate Prompt JSON</button>
+  <div id="out" class="d-none">
+    <button id="copyJsonButton" class="btn btn-light">Copy JSON</button>
+    <pre id="jsonOutput">Your generated JSON will appear here.</pre>
+  </div>
+</div>
+<script>
+const veoOptions={cameraType:["Digital Cinema Camera","Vintage Film Camera (16mm)","Vintage Film Camera (35mm)","DSLR / Mirrorless","Action Camera (GoPro)","Security Camera","Drone Camera","Smartphone Camera"],cameraMovement:["Fixed camera without camera movement","Smooth dolly shot moving forward.","Smooth dolly shot moving forward, followed by a slow pan to the left.","Smooth dolly shot moving forward, followed by a slow pan to the right.","Smooth dolly shot moving backwards.","Smooth dolly shot moving backwards, followed by a slow pan to the left.","Smooth dolly shot moving backwards, followed by a slow pan to the right.","Fast dolly shot moving forward.","Fast dolly shot moving backwards."],filmStyle:["Cinematic (Hollywood)","Documentary (Handheld)","Music Video (Dynamic Cuts)","Old VHS Tape","Noir (Black & White, High Contrast)","Wes Anderson (Symmetrical, Pastel Colors)","Anime (Cel-Shading)","Surrealism"],lenses:["Anamorphic Lens (Wide aspect ratio, Oval bokeh)","Wide-Angle Lens (Fisheye effect)","Telephoto Lens (Compressed perspective)","Macro Lens (Detailed close-up)","Prime Lens (Fixed focal length, Sharp)","Vintage Lens (Characteristic bokeh, Vignette)"],aberration:["Clean, No Aberration","Chromatic Aberration (Color fringing)","Lens Flare (Light reflections)","Vignette (Dark corners)","Barrel Distortion (Bulging effect)","Pincushion Distortion (Squeezed effect)"],filter:["None","Sepia Tone","Black & White","High Contrast","Low Contrast","Vibrant Colors","Desaturated Colors","Soft Focus","Subtle film grain"],specialFilters:["None","ND Filter (Neutral Density - for bright environments)","Star Filter (Light sources become stars)","Diffusion Filter (Soft, dreamy image)","Polarizer Filter (Reduces reflections)","Haze Filter"],framerate:["24fps (Standard Cinematic)","25fps (PAL)","30fps (Standard NTSC)","48fps (Very fluid)","60fps","120fps (For slow-motion)"],shutterSpeed:["1/50 (180-degree rule for 24fps)","1/60","1/100","1/200","1/1000 (Frozen motion)"],motion:["Normal Motion","Slow Motion (2x)","Slow Motion (4x)","Slow Motion (8x)","Stop Motion (Single-frame animation)","Time-Lapse","Hyperlapse"],depthOfField:["Shallow Depth of Field (Background blurry)","Deep Depth of Field (Everything in focus)","Rack Focus (Focus shift)"],light:["Daylight","Night","Backlit by a distant, hazy sun.","Golden hour lighting with soft, warm tones and long shadows.","Hard, dramatic shadows cast by tall buildings.","Muted blue and grey tones, reminiscent of a cold winter morning.","Warm, orange hue","Dense fog"]};
+const $=id=>document.getElementById(id);
+for(const k in veoOptions){const s=$(k);if(!s||k==='light')continue;veoOptions[k].forEach(t=>{const o=document.createElement('option');o.value=o.textContent=t;s.appendChild(o)})}
+function build(){const v=id=>$(id).value;return JSON.stringify({
+ description:v('mainDescription'),
+ negativePrompt:"low quality, blurry, cartoonish, unrealistic physics, inconsistent character",
+ settings:{
+  camera:{type:v('cameraType'),lens:v('lenses'),aberration:v('aberration'),filter:v('filter'),specialFilter:v('specialFilters'),cameraMovement:v('cameraMovement')},
+  style:{filmStyle:v('filmStyle')},
+  technical:{framerate:v('framerate'),shutterSpeed:v('shutterSpeed'),motion:v('motion'),depthOfField:v('depthOfField')}}},null,2)}
+$('generateButton').onclick=()=>{$('jsonOutput').textContent=build();$('out').classList.remove('d-none')};
+$('copyJsonButton').onclick=async()=>{const t=$('jsonOutput').textContent,b=$('copyJsonButton');
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy JSON',2000)}
+ catch(e){prompt('Copying to clipboard failed. Please copy the text manually:',t)}};
+</script>
+</body>
+</html>
